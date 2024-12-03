@@ -1,0 +1,20 @@
+.card {
+    @apply rounded-xl bg-white border-solid border-4;
+    @apply m-auto w-auto;
+
+    &__inner {
+        @apply p-6;
+    }
+
+    &__top {
+        @apply max-w-full;
+
+        h1 {
+            @apply text-4xl font-bold;
+        }
+
+        h1, p {
+            @apply my-0 mb-6;
+        }
+    }
+}
