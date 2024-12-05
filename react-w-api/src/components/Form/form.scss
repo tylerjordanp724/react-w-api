@@ -1,11 +1,19 @@
 .form {
     @apply w-full;
 
+    &-error {
+        @apply text-red-600;
+    }
+
     &__row {
         @apply w-full py-4 relative;
 
         input[type="text"] {
-           @apply w-full py-4 border-0 border-solid border-b-4 border-slate-950; 
+           @apply w-full py-4 border-0 border-solid border-b-4 border-slate-950;
+           
+            &.error {
+                @apply border-red-500;
+            }
         }
 
     }

@@ -1,23 +1,36 @@
 import './card.scss';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Button from '../Button';
+import Toast from '../Toast';
 import Form from '../Form';
 const Card = ({title, body}) => {
     const [showForm, setShowForm] = useState(false);
-    const [isValid, setIsValid] = useState(false);
+    const [valid, setValid] = useState(null);
+
+    const handleValidation = () => {
+        setValid(!valid);
+    }
 
     return (
         <div className="card">
             <div className="card__inner">
                 <div className="card__top">
+                    {valid && 
+                        (<Toast 
+                            type="positive" 
+                            text="Your form was submitted successfully!"
+                        />
+                        )
+                    }
                     <h1>{title}</h1>
                     <p>{body}</p>
                     {showForm && (
                         <Form 
                             isVisible={() => {
                                 setShowForm(false);
+                                setValid(null);
                             }}
-                            isValid={isValid}
+                            isValid={handleValidation}
                         />
                     )}
                 </div>

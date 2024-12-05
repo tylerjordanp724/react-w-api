@@ -17,7 +17,8 @@ const Fetch = () => {
         })
         .then((data) => {
             console.log(data);
-
+            setCoffee(data);
+            return data;
 
         })
     }, []);

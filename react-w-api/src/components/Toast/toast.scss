@@ -1,0 +1,7 @@
+.toast {
+    @apply px-4 py-2 rounded-md mb-4;
+
+    &--positive {
+        @apply bg-green-100 text-green-800;
+    }
+}
