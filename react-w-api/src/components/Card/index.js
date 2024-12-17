@@ -7,20 +7,23 @@ const Card = ({title, body}) => {
     const [showForm, setShowForm] = useState(false);
     const [valid, setValid] = useState(null);
 
-    const handleValidation = () => {
-        setValid(!valid);
-    }
+    const handleValidation = () => setValid(!valid);
 
+    if(valid) {
+        setTimeout(() => {
+            window.location.reload();
+        }, 1000);
+    }
+    
     return (
         <div className="card">
             <div className="card__inner">
                 <div className="card__top">
-                    {valid && 
-                        (<Toast 
+                    {valid && (
+                        <Toast 
                             type="positive" 
                             text="Your form was submitted successfully!"
-                        />
-                        )
+                        />)
                     }
                     <h1>{title}</h1>
                     <p>{body}</p>
@@ -28,7 +31,6 @@ const Card = ({title, body}) => {
                         <Form 
                             isVisible={() => {
                                 setShowForm(false);
-                                setValid(null);
                             }}
                             isValid={handleValidation}
                         />

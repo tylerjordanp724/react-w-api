@@ -1,41 +1,60 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import './form.scss';
 import Button from '../Button';
 
-const Form = ({firstName, lastName, isVisible, isValid}) => {
-    const [firstNameVal, setFirstNameVal] = useState('');
-    const [lastNameVal, setLastNameVal] = useState('');
-    const [errorFlagged, setErrorFlagged] = useState(null);
+const Form = ({isVisible, isValid}) => {
+    const [fieldVal, setFieldVal] = useState('');
+    const [showButtons, setShowButtons] = useState(true);
+    const [showFields, setShowFields] =  useState(true);
+    const [errorFlagged, setErrorFlagged] = useState(false);
 
-    const validateForm = () => {
-        if(firstNameVal.length > 0 && lastNameVal.length > 0) {
+    const fields = [
+        {
+            id: 'firstname',
+            name: 'firstName',
+            type: 'text',
+            placeholder: '* First Name',
+            required: true,
+        },
+        {
+            id: 'lastname',
+            name: 'lastName',
+            type: 'text',
+            placeholder: '* Last Name',
+            required: true,
+        },
+    ];
+
+    const validate = () => {
+        if(fieldVal.length > 0) {
             isValid(true);
+            setShowButtons(false);
+            setShowFields(false);
         }
     }
-
-    let messageSent = false;
-    const checkFieldValue = (target, callBack) => {
-        const formError = target.nextElementSibling;
+    
+    const checkFieldValues = (target) => {
+        let errorDiv;
         const errorMessage = "Please fill out this field";
-        
 
-        if(target.required && target.value === "") {
+        if(target.required && target.value.length <= 0 ) {
             target.classList.add('error');
-            if(messageSent === false) formError.append(errorMessage);
-            //messageSent = true;
+            errorDiv = target.nextElementSibling;
+            setErrorFlagged(true);
+
+            if(errorFlagged && errorDiv) {
+                errorDiv.append(errorMessage);
+                if (errorDiv.innerHTML = errorMessage) errorDiv = "";
+            } 
+            setFieldVal(target.value);
+              
         } else {
             target.classList.remove('error');
-            console.log(formError);
-            if(formError && formError.innertHTML === errorMessage) formError.innertHTML = "";
-            messageSent = false;
-            return callBack;
         }
+
+        setFieldVal(target.value);
     }
 
-    useEffect(() => {
-        setErrorFlagged(false);
-    }, []);
-    
     return (
         <form 
         className="form" 
@@ -43,55 +62,38 @@ const Form = ({firstName, lastName, isVisible, isValid}) => {
         id="card-form" 
         onSubmit={(e) => {
             e.preventDefault();
-            validateForm();
+            validate();
         }}>
             <div className="form__inner">
-                <div className="form__row">
-                    <input
-                        form="card-form"
-                        formNoValidate 
-                        type="text" 
-                        value={firstName} 
-                        placeholder="* First Name" 
-                        required
-                        onFocus={(e) => {
-                            console.log(e);
-                        }} 
-                        onChange={(e) => {
-                            setFirstNameVal(e.target.value);
-                            console.log(firstNameVal);
-                        }}
-                        onBlur={(e) => {
-                            //checkFieldValue(e.target, setFirstNameVal(e.target.value))
-                            //console.log('bye');
-                        }}
-                    />
-                    {!firstNameVal.length ? (<div className="form-error"></div>) : ('')}
-                </div>
-                <div className="form__row">
-                    <input
-                        form="card-form"
-                        formNoValidate  
-                        type="text" 
-                        value={lastName} 
-                        placeholder="* Last Name" 
-                        required 
-                        onFocus={() => {
-                            //console.log('hi')
-                        }}
-                        onBlur={(e) => {
-                            //checkFieldValue(e.target, setLastNameVal(e.target.value))
-                            //console.log('bye');
-                        }}
-                    />
-                    {!lastNameVal.length ? (<div className="form-error"></div>) : ('')}
-                </div>
-                <div className="form__row">
-                    <div className="btn-group">
-                        <Button className="btn" type="submit" text="Submit"/>
-                        <Button className="btn btn--secondary" text="Cancel" onClick={isVisible} />
+                {showFields && fields.map((field, i) => {
+                    return (
+                        <div className="form__row" key={`form-row-${i}`}>
+                            <input
+                                id={`field-${field.id}`}
+                                form="card-form"
+                                formNoValidate
+                                type={field.type}
+                                placeholder={field.placeholder}
+                                required={field.required}
+                                onBlur={(e) => {
+                                    checkFieldValues(e.target);
+                                }}
+                                onBlurCapture={(e) => {
+                                    checkFieldValues(e.target);
+                                }}
+                            />
+                            {fieldVal.length <= 0 ? (<div className="form-error"></div>) : ('')}
+                        </div>
+                    );
+                })}
+                {showButtons && (
+                    <div className="form__row">
+                        <div className="btn-group">
+                            <Button className="btn" type="submit" text="Submit"/>
+                            <Button className="btn btn--secondary" text="Cancel" onClick={isVisible} />
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </form>
     );

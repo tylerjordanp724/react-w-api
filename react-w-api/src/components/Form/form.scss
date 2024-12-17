@@ -4,6 +4,7 @@
     &-error {
         @apply text-red-600;
     }
+    
 
     &__row {
         @apply w-full py-4 relative;
@@ -13,6 +14,10 @@
            
             &.error {
                 @apply border-red-500;
+            }
+
+            &.success {
+                @apply border-green-700;
             }
         }
 
