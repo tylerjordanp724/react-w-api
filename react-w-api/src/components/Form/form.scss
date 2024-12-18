@@ -10,7 +10,7 @@
         @apply w-full py-4 relative;
 
         input[type="text"] {
-           @apply w-full py-4 border-0 border-solid border-b-4 border-slate-950;
+           @apply w-full py-4 border-0 border-solid border-b-4 border-slate-950 rounded-none;
            
             &.error {
                 @apply border-red-500;

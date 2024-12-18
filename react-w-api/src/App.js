@@ -4,32 +4,29 @@ import './App.scss';
 
 function App() {
 
-  const [coffee, setCoffee] = useState("");
+  const [fetchData, setFetchData] = useState("");
   useEffect(() => {
-    fetch('https://coffee.alexflipnote.dev/random', {
+    fetch('https://sabrinaclaudio.co/wp-json/wp/v2/media', {
         method: "GET",
-        mode: "no-cors"
     })
     .then((res) => {
-        console.log(res);
-        return res.json();
+      return res.json();
     })
-    .catch(error => 
-        // error message here
-        console.log(error)
-    )
     .then((data) => {
-        console.log(data);
-        setCoffee(data);
-        return data;
-
+      setFetchData(data);
+      return data;
     })
-}, []);
+    .catch((error) => { 
+      console.log(error);
+    })
+  }, []);
+
   return (
     <div className="app">
       <div className="container">
         <Card 
-          title="Card title" 
+          title="Card title"
+          img={fetchData[9]?.source_url} 
           body="Ater ignis fusce fume, te evoco ut potentium tuas monstras. Cupidibus flamis hic veni. Caelo sub isto hanc arborem consumo. Lucem tenebrasque, tuam monstra. Impetuum tuum evoco ad devorandum, anc omnes hospitas devora." />
       </div>
     </div>
