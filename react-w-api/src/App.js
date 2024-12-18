@@ -3,7 +3,6 @@ import Card from './components/Card';
 import './App.scss';
 
 function App() {
-
   const [fetchData, setFetchData] = useState("");
   useEffect(() => {
     fetch('https://sabrinaclaudio.co/wp-json/wp/v2/media', {

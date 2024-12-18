@@ -5,7 +5,7 @@ import Toast from '../Toast';
 import Form from '../Form';
 const Card = ({title, body, img}) => {
     const [showForm, setShowForm] = useState(false);
-    const [valid, setValid] = useState(null);
+    const [valid, setValid] = useState(false);
 
     const handleValidation = () => setValid(!valid);
 
