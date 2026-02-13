@@ -1,19 +1,23 @@
 import './card.scss';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Button from '../Button';
 import Toast from '../Toast';
 import Form from '../Form';
+
+const TOAST_DISMISS_TIMEOUT = 3000;
+
 const Card = ({title, body, img}) => {
     const [showForm, setShowForm] = useState(false);
     const [valid, setValid] = useState(false);
 
-    const handleValidation = () => setValid(!valid);
+    const handleValidation = useCallback(() => {
+        setValid(true);
+        setShowForm(false);
 
-    if(valid) {
         setTimeout(() => {
-            window.location.reload();
-        }, 1000);
-    }
+            setValid(false);
+        }, TOAST_DISMISS_TIMEOUT);
+    }, []);
     
     return (
         <div className="card">
@@ -21,14 +25,14 @@ const Card = ({title, body, img}) => {
                 <div className="card__top">
                     {valid && (
                         <Toast 
-                            type="positive" 
+                            type="success" 
                             text="Your form was submitted successfully!"
                         />)
                     }
                     <h1>{title}</h1>
                     {img && (
                         <div className="card__img">
-                            <img src={img} />
+                            <img src={img} alt={`${title} photo`} />
                         </div>
                     )}
                     <p>{body}</p>
@@ -42,7 +46,7 @@ const Card = ({title, body, img}) => {
                     )}
                 </div>
                 <div className="card__bottom">
-                    {!showForm && (<Button type text="Click here" onClick={() => setShowForm(!showForm)}/>)}
+                    {!showForm && (<Button type="button" text="Click here" onClick={() => setShowForm(true)}/>)}
                 </div>
             </div>
         </div>

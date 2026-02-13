@@ -1,12 +1,10 @@
 import './button.scss';
 
-const Button = ({className, text, type, onClick}) => {
+const Button = ({className, text, type="button", onClick}) => {
     return (
-        <>
-            {type === "submit" ? (
-                <input className={className} type={type} value={text} onSubmit={onClick} onClick={onClick}/>
-            ) : (<button className={className} onClick={onClick}>{text}</button>)}
-        </>
+        <button className={className} type={type} onClick={onClick}>
+            {text}
+        </button>
     );
 }
 
