@@ -1,9 +1,8 @@
 .btn, 
-button,
-input[type="submit"] {
+button {
     @apply appearance-none border-4 border-solid border-slate-950 outline-none py-4 px-8 cursor-pointer rounded-lg;
     @apply bg-slate-950 text-white font-bold text-base;
-    @apply w-auto transition-opacity ease-in-out;
+    @apply w-full transition-opacity ease-in-out;
 
     &:hover {
         @apply opacity-75;
@@ -11,13 +10,14 @@ input[type="submit"] {
 }
 
 .btn {
+    @apply w-full;
     &--secondary {
         @apply bg-transparent text-slate-950;
     }
 }
 
 .btn-group {
-    @apply block md:flex;
+    @apply block md:flex gap-2;
     .btn { 
         @apply w-full mb-4 mr-0 md:mb-0 md:mr-2;
 
